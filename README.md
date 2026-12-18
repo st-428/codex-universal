@@ -40,6 +40,34 @@ docker run --rm -it \
 
 `codex-universal` includes setup scripts that look for `CODEX_ENV_*` environment variables and configures the language version accordingly.
 
+### Running with Docker Compose
+
+A [`docker-compose.yml`](docker-compose.yml) is provided as an equivalent to the `docker run` command above. It builds the image locally (tagged as `ghcr.io/openai/codex-universal:latest`), mounts the current directory at `/workspace/codex-universal`, sets it as the working directory, and starts an interactive shell:
+
+```sh
+docker compose run --rm codex-universal
+```
+
+To build and start the service without the one-off `run` command:
+
+```sh
+docker compose up --build -d
+```
+
+Language versions default to the values in the `docker run` example and can be overridden with environment variables, either inline or via the `.env` file. A template is provided:
+
+```sh
+cp .env.example .env
+```
+
+Edit `.env` to change the versions used by Compose, or override them inline:
+
+```sh
+CODEX_ENV_PYTHON_VERSION=3.13 CODEX_ENV_NODE_VERSION=22 docker compose run --rm codex-universal
+```
+
+To use the prebuilt image instead of building locally, remove the `build` section from `docker-compose.yml` and run `docker compose pull` first.
+
 ### Configuring language runtimes
 
 The following environment variables can be set to configure runtime installation. Note that a limited subset of versions are supported (indicated in the table below):
