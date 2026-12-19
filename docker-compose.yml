@@ -1,8 +1,5 @@
 services:
   codex-universal:
-    build:
-      context: .
-      dockerfile: Dockerfile
     image: ghcr.io/openai/codex-universal:latest
     platform: linux/amd64
     working_dir: /workspace
@@ -19,3 +16,7 @@ services:
       CODEX_ENV_PHP_VERSION: ${CODEX_ENV_PHP_VERSION:-8.4}
     volumes:
       - ./workspace:/workspace
+      - codex-config:/root/.codex
+
+volumes:
+  codex-config:
