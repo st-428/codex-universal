@@ -1,6 +1,6 @@
 services:
   codex-universal:
-    image: ghcr.io/openai/codex-universal:latest
+    build: .
     platform: linux/amd64
     working_dir: /workspace
     stdin_open: true
